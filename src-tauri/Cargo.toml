@@ -1,0 +1,56 @@
+[package]
+name = "kartix"
+version = "0.1.0"
+description = "Open-source Rust desktop terminal with first-class coding-agent integration"
+authors = ["Abhilash Chadhar"]
+edition = "2021"
+license = "MIT"
+default-run = "kartix"
+
+[lib]
+name = "kartix_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+doctest = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+tauri-plugin-window-state = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+tokio = { version = "1", features = ["full"] }
+portable-pty = "0.8"
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-appender = "0.2"
+keyring = { version = "3", features = ["apple-native", "sync-secret-service"] }
+dirs = "6"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+parking_lot = "0.12"
+bytes = "1"
+crossbeam-channel = "0.5"
+async-trait = "0.1"
+which = "7"
+anyhow = "1"
+regex-lite = "0.1"
+base64 = "0.22"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+serial_test = "3"
+tauri = { version = "2", features = ["test"] }
+
+[features]
+default = []

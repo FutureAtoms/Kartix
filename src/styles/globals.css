@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root {
+  /* Typography scale */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-lg: 14px;
+  --text-xl: 16px;
+
+  /* Font stacks */
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Default dark theme (Catppuccin Mocha) */
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #181825;
+  --bg-surface: #313244;
+  --text-primary: #cdd6f4;
+  --text-secondary: #a6adc8;
+  --text-muted: #6c7086;
+  --accent: #89b4fa;
+  --border: #45475a;
+  --error: #f38ba8;
+  --warning: #fab387;
+  --success: #a6e3a1;
+
+  /* Semantic surface tokens */
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(137, 180, 250, 0.14);
+  --surface-error: rgba(243, 139, 168, 0.15);
+  --surface-error-border: rgba(243, 139, 168, 0.35);
+  --surface-warning: rgba(249, 226, 175, 0.15);
+  --surface-warning-border: rgba(249, 226, 175, 0.35);
+  --surface-success: rgba(166, 227, 161, 0.15);
+  --surface-success-border: rgba(166, 227, 161, 0.35);
+  --surface-info: rgba(137, 180, 250, 0.15);
+  --surface-info-subtle: rgba(137, 180, 250, 0.08);
+  --text-on-surface: var(--text-primary);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #181825;
+  --bg-surface: #313244;
+  --text-primary: #cdd6f4;
+  --text-secondary: #a6adc8;
+  --text-muted: #6c7086;
+  --accent: #89b4fa;
+  --border: #45475a;
+  --error: #f38ba8;
+  --warning: #fab387;
+  --success: #a6e3a1;
+
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(137, 180, 250, 0.14);
+  --surface-error: rgba(243, 139, 168, 0.15);
+  --surface-error-border: rgba(243, 139, 168, 0.35);
+  --surface-warning: rgba(249, 226, 175, 0.15);
+  --surface-warning-border: rgba(249, 226, 175, 0.35);
+  --surface-success: rgba(166, 227, 161, 0.15);
+  --surface-success-border: rgba(166, 227, 161, 0.35);
+  --surface-info: rgba(137, 180, 250, 0.15);
+  --surface-info-subtle: rgba(137, 180, 250, 0.08);
+  --text-on-surface: var(--text-primary);
+}
+
+[data-theme="light"] {
+  --bg-primary: #eff1f5;
+  --bg-secondary: #e6e9ef;
+  --bg-surface: #ccd0da;
+  --text-primary: #4c4f69;
+  --text-secondary: #5c5f77;
+  --text-muted: #6c6f85;
+  --accent: #1e66f5;
+  --border: #9ca0b0;
+  --error: #d20f39;
+  --warning: #df8e1d;
+  --success: #40a02b;
+
+  --bg-hover: rgba(0, 0, 0, 0.06);
+  --bg-active: rgba(30, 102, 245, 0.14);
+  --surface-error: rgba(210, 15, 57, 0.12);
+  --surface-error-border: rgba(210, 15, 57, 0.30);
+  --surface-warning: rgba(223, 142, 29, 0.12);
+  --surface-warning-border: rgba(223, 142, 29, 0.30);
+  --surface-success: rgba(64, 160, 43, 0.12);
+  --surface-success-border: rgba(64, 160, 43, 0.30);
+  --surface-info: rgba(30, 102, 245, 0.12);
+  --surface-info-subtle: rgba(30, 102, 245, 0.06);
+  --text-on-surface: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  height: 100vh;
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Toast slide-in animation */
+@keyframes toast-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.toast-enter {
+  animation: toast-slide-in 200ms ease-out;
+}
+
+/* Skeleton loading animation */
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.skeleton-pulse {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+/* Streaming indicator */
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+/* Spinner rotation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Command palette fade-in */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in 150ms ease-out;
+}
+
+/* Tab drag indicator */
+.tab-drag-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--accent);
+  pointer-events: none;
+  z-index: 10;
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "macOS Native App QA"
+  short_description: "Drive macOS apps and verify with evidence"
+  default_prompt: "Use $macos-native-app-qa to drive a native macOS app, assert behavior through logs or SQLite state, and save screenshot evidence."

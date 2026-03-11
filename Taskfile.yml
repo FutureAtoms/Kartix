@@ -1,0 +1,94 @@
+version: "3"
+
+tasks:
+  docs:provider-guides:
+    desc: Generate provider guide artifacts from providers.toml
+    cmds:
+      - cargo run --manifest-path src-tauri/Cargo.toml --bin doc-gen
+
+  docs:provider-guides:check:
+    desc: Verify generated provider guide artifacts are up to date
+    cmds:
+      - cargo run --manifest-path src-tauri/Cargo.toml --bin doc-gen -- --check
+
+  docs:drift:
+    desc: Check upstream provider docs for drift against local snapshots
+    cmds:
+      - bash scripts/docs-drift.sh
+
+  upstreams:sync:
+    desc: Sync upstream research mirrors and refresh the lock file
+    cmds:
+      - bash scripts/sync-upstreams.sh
+
+  frontend:test:
+    cmds:
+      - npm run test
+
+  frontend:coverage:
+    cmds:
+      - npm run test:coverage
+
+  frontend:build:
+    cmds:
+      - npm run build
+
+  rust:fmt:
+    cmds:
+      - cargo fmt --manifest-path src-tauri/Cargo.toml --all --check
+
+  rust:clippy:
+    cmds:
+      - cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --all-features -- -D warnings
+
+  rust:test:
+    cmds:
+      - cargo test --manifest-path src-tauri/Cargo.toml
+
+  rust:test:transport-serial:
+    cmds:
+      - cargo test --manifest-path src-tauri/Cargo.toml --test transport_tests -- --test-threads=1
+
+  compat:claude:
+    cmds:
+      - bash compatibility/claude-code/test_compat.sh
+
+  compat:codex:
+    cmds:
+      - bash compatibility/codex/test_compat.sh
+
+  compat:gemini:
+    cmds:
+      - bash compatibility/gemini-cli/test_compat.sh
+
+  compat:
+    desc: Run all compatibility probes
+    cmds:
+      - bash compatibility/claude-code/test_compat.sh
+      - bash compatibility/codex/test_compat.sh
+      - bash compatibility/gemini-cli/test_compat.sh
+
+  verify:
+    desc: Run the full local verification contract
+    cmds:
+      - bash scripts/verify.sh
+
+  soak:transport:
+    cmds:
+      - bash scripts/soak_transport.sh
+
+  dev:
+    desc: Start Kartix in development mode
+    cmds:
+      - bash scripts/dev.sh
+
+  build:
+    desc: Build Kartix for release
+    cmds:
+      - bash scripts/build.sh
+
+  clean:
+    desc: Clean build artifacts
+    cmds:
+      - cargo clean --manifest-path src-tauri/Cargo.toml
+      - rm -rf dist node_modules/.vite

@@ -1,0 +1,25 @@
+name: compat
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+jobs:
+  compat:
+    name: compat-${{ matrix.surface }}
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - surface: claude-code
+            script: compatibility/claude-code/test_compat.sh
+          - surface: codex
+            script: compatibility/codex/test_compat.sh
+          - surface: gemini-cli
+            script: compatibility/gemini-cli/test_compat.sh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run compatibility probe
+        run: bash ${{ matrix.script }}

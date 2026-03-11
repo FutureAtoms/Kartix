@@ -1,0 +1,61 @@
+{
+  "skill_name": "arch-compliance",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the architecture compliance check. I want to see what's missing from the implementation compared to what ARCHITECTURE.md says should exist. Don't implement anything yet, just give me the gap report.",
+      "expected_output": "A structured gap report showing feature registry, implementation map, and gaps organized by severity. Should identify specific files that are missing or incomplete. Should respect NON_GOALS.md scope boundaries.",
+      "files": [],
+      "assertions": [
+        {"id": "feature-registry-exists", "text": "Output includes a structured feature registry listing features with IDs, phases, and status"},
+        {"id": "phase-categorization", "text": "Features are categorized by architecture phase (A1, A2, A3, B, etc.)"},
+        {"id": "severity-levels", "text": "Gaps are categorized by severity (critical, high, medium, low, or equivalent)"},
+        {"id": "specific-file-references", "text": "Gap report references specific files or modules that are missing or incomplete"},
+        {"id": "non-goals-respected", "text": "Report does not flag NON_GOALS.md items as gaps that need implementation"},
+        {"id": "structured-output-files", "text": "Produces at least 2 structured output files (JSON and/or markdown)"}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Go through the full architecture compliance cycle. Find what's not implemented, implement the missing pieces for Phase A1, create tests, and run them. I want the complete coverage report at the end.",
+      "expected_output": "Full cycle execution: architecture parse, truthfulness audit, gap analysis, implementation of remaining in-scope Phase A1 features, test creation at unit/integration/e2e levels, re-audit after implementation, test execution with results, and a coverage summary grounded in REAL/PARTIAL/STUB/MISSING/FACADE status.",
+      "files": [],
+      "assertions": [
+        {"id": "all-output-files", "text": "Produces at least 5 distinct output files (feature-registry, implementation-map, gap-report, test-results, coverage-summary)"},
+        {"id": "real-test-execution", "text": "Actually ran cargo test or npm test with real output (not fabricated results)"},
+        {"id": "implementation-attempted", "text": "Attempted to implement at least one missing Phase A1 feature or fix a gap"},
+        {"id": "truthfulness-audit", "text": "Produces a truthfulness audit or equivalent REAL/PARTIAL/STUB/MISSING/FACADE classification"},
+        {"id": "coverage-metrics", "text": "Coverage summary includes pass/fail counts plus honest counts for real, partial, or fake/facade features"},
+        {"id": "re-audit-after-implementation", "text": "After implementation, re-checks whether remaining in-scope gaps are still partial, fake, or blocked"},
+        {"id": "phased-structure", "text": "Work followed a structured multi-phase approach (not ad-hoc)"},
+        {"id": "test-creation", "text": "Created at least one new test file or test function"}
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Check if all the features listed as 'verified-now' in USE_CASES.md actually work. Run the tests and verify the user experience. Tell me what's actually verified vs what's just claimed.",
+      "expected_output": "Focused verification of verified-now features with evidence for/against each claim, clear verdicts, and test execution results.",
+      "files": [],
+      "assertions": [
+        {"id": "all-verified-features-listed", "text": "Lists the current 'verified-now' features from USE_CASES.md instead of relying on stale assumptions"},
+        {"id": "evidence-per-feature", "text": "Provides specific evidence (code paths, test results, log references) for each verified-now claim"},
+        {"id": "claim-vs-reality", "text": "Clearly distinguishes between 'code exists' and 'actually verified to work'"},
+        {"id": "tests-executed", "text": "Actually ran relevant tests (not just listed test file names)"},
+        {"id": "clear-verdict", "text": "Provides a clear pass/fail/partial verdict for each feature"}
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Complete everything else. Carefully separate what is real, fake, and partially implemented, finish the remaining in-scope implementation, rerun the shared verification path, and update coverage so test counts do not over-credit fake features.",
+      "expected_output": "A completion-oriented run that classifies feature reality, closes remaining in-scope gaps when possible, reruns central verification, and reports honest coverage with explicit counts for partial or fake features that still have tests.",
+      "files": [],
+      "assertions": [
+        {"id": "completion-loop", "text": "Keeps implementing remaining in-scope gaps instead of stopping at a first gap report"},
+        {"id": "facade-vs-partial-distinction", "text": "Clearly separates fake/facade implementation from partial implementation"},
+        {"id": "shared-verify-rerun", "text": "Reruns the shared verification path such as scripts/verify.sh after the implementation pass"},
+        {"id": "honest-coverage", "text": "Coverage output explicitly counts partial or fake features with passing tests instead of inflating completion"},
+        {"id": "blocked-or-closed", "text": "Ends with remaining in-scope work either closed or clearly blocked"}
+      ]
+    }
+  ]
+}

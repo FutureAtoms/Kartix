@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kartix Architecture Compliance"
+  short_description: "Finish real arch gaps with honest coverage"
+  default_prompt: "Use $arch-compliance to finish remaining in-scope implementation, classify real vs fake or partial surfaces, rerun shared verification, and report honest feature coverage."

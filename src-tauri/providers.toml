@@ -1,0 +1,264 @@
+# providers.toml — Single source of truth for provider capability metadata.
+# Keyed by surface id. Each entry describes one integration surface (provider + transport).
+
+[claude_code_cli]
+provider = "claude"
+transport = "cli"
+display_name = "Claude Code (CLI)"
+doc_url = "https://code.claude.com/docs"
+last_verified = "2026-03-10"
+availability = "experimental"
+auth_modes = ["oauth_claude_login"]
+install_channels = ["native_installer", "npm_legacy"]
+
+[claude_code_cli.capabilities.session_scoped_scheduling]
+level = "supported"
+since_version = "1.0"
+how_to_use = "/loop for recurring prompts; CronCreate/CronList/CronDelete for cron-style tasks"
+limits = "Session-scoped only, 3-day expiry, low-priority with jitter. Does not survive restart."
+source_url = "https://code.claude.com/docs/en/scheduled-tasks"
+
+[claude_code_cli.capabilities.noninteractive_scripting]
+level = "supported"
+how_to_use = "Use `claude -p` for headless runs; combine with stdin for prompt text."
+
+[claude_code_cli.capabilities.streaming_output]
+level = "supported"
+how_to_use = "Use `--verbose --output-format stream-json` for newline-delimited streaming events."
+
+[claude_code_cli.capabilities.structured_output]
+level = "supported"
+how_to_use = "Use `--output-format json` or `--output-format stream-json` in print mode."
+
+[claude_code_cli.capabilities.mcp_support]
+level = "unknown"
+
+[claude_code_cli.capabilities.hooks_or_plugins]
+level = "unknown"
+
+[claude_code_cli.capabilities.context_compression]
+level = "unknown"
+
+[claude_code_cli.capabilities.durable_session_checkpoint]
+level = "unknown"
+
+[claude_code_cli.capabilities.subagent_spawning]
+level = "unknown"
+
+[claude_code_cli.capabilities.tool_execution]
+level = "unknown"
+
+[codex_cli]
+provider = "codex"
+transport = "cli"
+display_name = "Codex CLI"
+doc_url = "https://github.com/openai/codex"
+last_verified = "2026-03-10"
+availability = "experimental"
+auth_modes = ["api_key", "chatgpt_login"]
+install_channels = ["homebrew", "npm"]
+
+[codex_cli.capabilities.session_scoped_scheduling]
+level = "unknown"
+
+[codex_cli.capabilities.noninteractive_scripting]
+level = "supported"
+how_to_use = "Use `codex exec` and pass `-` to read the prompt from stdin."
+
+[codex_cli.capabilities.streaming_output]
+level = "supported"
+how_to_use = "Use `codex exec --json` for JSONL event streaming."
+
+[codex_cli.capabilities.structured_output]
+level = "supported"
+how_to_use = "Use `--json` in exec mode for structured event output."
+
+[codex_cli.capabilities.mcp_support]
+level = "unknown"
+
+[codex_cli.capabilities.hooks_or_plugins]
+level = "unknown"
+
+[codex_cli.capabilities.context_compression]
+level = "unknown"
+
+[codex_cli.capabilities.durable_session_checkpoint]
+level = "unknown"
+
+[codex_cli.capabilities.subagent_spawning]
+level = "unknown"
+
+[codex_cli.capabilities.tool_execution]
+level = "unknown"
+
+[gemini_cli]
+provider = "gemini"
+transport = "cli"
+display_name = "Gemini CLI"
+doc_url = "https://github.com/google-gemini/gemini-cli"
+last_verified = "2026-03-10"
+availability = "experimental"
+auth_modes = ["oauth_google_login", "api_key"]
+install_channels = ["npm"]
+
+[gemini_cli.capabilities.session_scoped_scheduling]
+level = "unknown"
+
+[gemini_cli.capabilities.noninteractive_scripting]
+level = "supported"
+how_to_use = "Use `gemini -p` for headless runs and append stdin when prompt text should come from the host."
+
+[gemini_cli.capabilities.streaming_output]
+level = "supported"
+how_to_use = "Use `--output-format stream-json` for newline-delimited streaming events."
+
+[gemini_cli.capabilities.structured_output]
+level = "supported"
+how_to_use = "Use `--output-format json` or `--output-format stream-json`."
+
+[gemini_cli.capabilities.mcp_support]
+level = "unknown"
+
+[gemini_cli.capabilities.hooks_or_plugins]
+level = "unknown"
+
+[gemini_cli.capabilities.context_compression]
+level = "unknown"
+
+[gemini_cli.capabilities.durable_session_checkpoint]
+level = "unknown"
+
+[gemini_cli.capabilities.subagent_spawning]
+level = "unknown"
+
+[gemini_cli.capabilities.tool_execution]
+level = "unknown"
+
+[claude_agent_sdk]
+provider = "claude"
+transport = "sdk"
+display_name = "Claude Agent SDK"
+doc_url = "https://platform.claude.com/docs/en/agent-sdk/overview"
+last_verified = "2026-03-09"
+availability = "planned"
+auth_modes = ["api_key"]
+install_channels = ["npm"]
+requires_node = true
+
+[claude_agent_sdk.capabilities.session_scoped_scheduling]
+level = "unknown"
+
+[claude_agent_sdk.capabilities.noninteractive_scripting]
+level = "unknown"
+
+[claude_agent_sdk.capabilities.streaming_output]
+level = "unknown"
+
+[claude_agent_sdk.capabilities.structured_output]
+level = "unknown"
+
+[claude_agent_sdk.capabilities.mcp_support]
+level = "unknown"
+
+[claude_agent_sdk.capabilities.hooks_or_plugins]
+level = "supported"
+how_to_use = "Expose provider hooks and agent lifecycle callbacks through the SDK bridge."
+source_url = "https://platform.claude.com/docs/en/agent-sdk/overview"
+
+[claude_agent_sdk.capabilities.context_compression]
+level = "unknown"
+
+[claude_agent_sdk.capabilities.durable_session_checkpoint]
+level = "unknown"
+
+[claude_agent_sdk.capabilities.subagent_spawning]
+level = "supported"
+how_to_use = "Use the Agent tool to spawn specialized subagents."
+source_url = "https://platform.claude.com/docs/en/agent-sdk/overview"
+
+[claude_agent_sdk.capabilities.tool_execution]
+level = "supported"
+how_to_use = "Built-in Read/Write/Edit/Bash/Glob/Grep style tools exposed through the SDK."
+source_url = "https://platform.claude.com/docs/en/agent-sdk/overview"
+
+[codex_sdk]
+provider = "codex"
+transport = "sdk"
+display_name = "Codex TypeScript SDK"
+doc_url = "https://github.com/openai/codex/tree/main/sdk/typescript"
+last_verified = "2026-03-09"
+availability = "planned"
+auth_modes = ["api_key"]
+install_channels = ["npm"]
+requires_node = true
+
+[codex_sdk.capabilities.session_scoped_scheduling]
+level = "unknown"
+
+[codex_sdk.capabilities.noninteractive_scripting]
+level = "unknown"
+
+[codex_sdk.capabilities.streaming_output]
+level = "unknown"
+
+[codex_sdk.capabilities.structured_output]
+level = "unknown"
+
+[codex_sdk.capabilities.mcp_support]
+level = "unknown"
+
+[codex_sdk.capabilities.hooks_or_plugins]
+level = "unknown"
+
+[codex_sdk.capabilities.context_compression]
+level = "unknown"
+
+[codex_sdk.capabilities.durable_session_checkpoint]
+level = "unknown"
+
+[codex_sdk.capabilities.subagent_spawning]
+level = "unknown"
+
+[codex_sdk.capabilities.tool_execution]
+level = "unknown"
+
+[gemini_sdk]
+provider = "gemini"
+transport = "sdk"
+display_name = "Google AI SDK / Vertex AI (Gemini)"
+doc_url = "https://ai.google.dev/gemini-api/docs"
+last_verified = "2026-03-09"
+availability = "planned"
+auth_modes = ["api_key", "gcp_credentials"]
+install_channels = ["npm"]
+requires_node = true
+
+[gemini_sdk.capabilities.session_scoped_scheduling]
+level = "unknown"
+
+[gemini_sdk.capabilities.noninteractive_scripting]
+level = "unknown"
+
+[gemini_sdk.capabilities.streaming_output]
+level = "unknown"
+
+[gemini_sdk.capabilities.structured_output]
+level = "unknown"
+
+[gemini_sdk.capabilities.mcp_support]
+level = "unknown"
+
+[gemini_sdk.capabilities.hooks_or_plugins]
+level = "unknown"
+
+[gemini_sdk.capabilities.context_compression]
+level = "unknown"
+
+[gemini_sdk.capabilities.durable_session_checkpoint]
+level = "unknown"
+
+[gemini_sdk.capabilities.subagent_spawning]
+level = "unknown"
+
+[gemini_sdk.capabilities.tool_execution]
+level = "unknown"

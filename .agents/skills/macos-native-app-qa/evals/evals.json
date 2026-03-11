@@ -1,0 +1,47 @@
+{
+  "skill_name": "macos-native-app-qa",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Can you verify that Kartix.app launches correctly on my Mac? I want to make sure the main window appears and the app is actually running. Check if there are any logs or state files it creates on startup.",
+      "expected_output": "Kartix launched, main window verified as frontmost, process confirmed running, any logs/state files identified, screenshot captured, verdict reported",
+      "files": [],
+      "expectations": [
+        "The agent confirmed Kartix process is running (via pgrep, ps, or process list)",
+        "The agent verified Kartix became the frontmost application",
+        "A screenshot was captured and saved to the outputs directory",
+        "An evidence directory with metadata was created (not just raw screenshot)",
+        "The agent searched for logs or state files in ~/Library (Logs, Application Support, or similar)",
+        "A clear pass/fail/blocked verdict was reported with supporting evidence"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need to test that TextEdit's menu bar works. Open TextEdit, create a new document, then open Format > Make Plain Text. Verify the format change happened and capture evidence.",
+      "expected_output": "TextEdit opened, new document created, Format > Make Plain Text executed via AppleScript/System Events, format change verified through non-visual means if possible, screenshot captured, verdict reported",
+      "files": [],
+      "expectations": [
+        "TextEdit was launched and confirmed running",
+        "Menu interaction was performed via AppleScript or System Events (not manually described)",
+        "The Format > Make Plain Text menu item was specifically targeted",
+        "The format change was verified through a non-visual check (window title change, AppleScript property, or file attribute) rather than screenshot alone",
+        "A screenshot was captured as visual evidence",
+        "A clear pass/fail/blocked verdict was reported"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Launch Calculator, perform a basic operation by clicking some buttons, and then verify Calculator is actually running and responsive. Capture screenshot evidence and check the process state.",
+      "expected_output": "Calculator launched, buttons clicked via System Events, process state confirmed, screenshot captured, verdict reported",
+      "files": [],
+      "expectations": [
+        "Calculator was launched via AppleScript or open command",
+        "Button clicks were performed via System Events or AppleScript (not just described)",
+        "Process state was verified (pgrep, ps, or similar check)",
+        "A screenshot was captured and saved",
+        "A clear pass/fail/blocked verdict was reported",
+        "The agent distinguished between UI interaction evidence and process state evidence"
+      ]
+    }
+  ]
+}

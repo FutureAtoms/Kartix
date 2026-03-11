@@ -1,0 +1,61 @@
+name: smoke
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  shared-verify-macos:
+    name: shared-verify-macos
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "src-tauri -> target"
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Run shared verify entrypoint (CI subset)
+        env:
+          KARTIX_SKIP_NATIVE_SMOKE: "1"
+        run: bash scripts/verify.sh
+
+      - name: Upload native QA artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-app-qa-${{ github.run_id }}
+          path: output/native-app-qa
+          if-no-files-found: ignore
+
+  smoke-ubuntu:
+    name: smoke-ubuntu-build-only
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cargo check
+        run: cargo check --manifest-path src-tauri/Cargo.toml
+
+  smoke-windows:
+    name: smoke-windows-build-only
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cargo check
+        run: cargo check --manifest-path src-tauri/Cargo.toml

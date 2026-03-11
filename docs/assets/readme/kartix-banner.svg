@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Kartix banner</title>
+  <desc id="desc">A dark gradient banner showing Kartix as a terminal-first native workspace connected to provider CLIs and local workflow orchestration.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#181825" />
+      <stop offset="55%" stop-color="#1e1e2e" />
+      <stop offset="100%" stop-color="#313244" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#89b4fa" />
+      <stop offset="100%" stop-color="#74c7ec" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#11111b" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="640" fill="url(#bg)" />
+  <circle cx="1040" cy="108" r="180" fill="#89b4fa" opacity="0.08" />
+  <circle cx="970" cy="510" r="210" fill="#f38ba8" opacity="0.06" />
+  <circle cx="180" cy="560" r="170" fill="#a6e3a1" opacity="0.05" />
+
+  <g filter="url(#shadow)">
+    <rect x="64" y="54" width="446" height="532" rx="28" fill="#11111b" opacity="0.90" stroke="#45475a" />
+    <rect x="96" y="106" width="138" height="30" rx="15" fill="#89b4fa" opacity="0.16" />
+    <text x="116" y="126" fill="#89b4fa" font-family="'SFMono-Regular', Consolas, monospace" font-size="16">Kartix</text>
+    <text x="96" y="190" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="54" font-weight="700">Terminal-first</text>
+    <text x="96" y="252" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="54" font-weight="700">coding-agent</text>
+    <text x="96" y="314" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="54" font-weight="700">workspace</text>
+
+    <text x="96" y="382" fill="#a6adc8" font-family="'SFMono-Regular', Consolas, monospace" font-size="19">
+      Native PTY shell and provider-run sidebars.
+    </text>
+    <text x="96" y="414" fill="#a6adc8" font-family="'SFMono-Regular', Consolas, monospace" font-size="19">
+      Workflows, recovery, and proof-aware docs.
+    </text>
+
+    <rect x="96" y="468" width="168" height="42" rx="21" fill="url(#accent)" />
+    <text x="124" y="495" fill="#11111b" font-family="'SFMono-Regular', Consolas, monospace" font-size="18" font-weight="700">Rust + Tauri</text>
+
+    <rect x="278" y="468" width="172" height="42" rx="21" fill="#a6e3a1" opacity="0.18" stroke="#a6e3a1" />
+    <text x="302" y="495" fill="#a6e3a1" font-family="'SFMono-Regular', Consolas, monospace" font-size="18" font-weight="700">macOS-first alpha</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="560" y="82" width="574" height="476" rx="30" fill="#11111b" opacity="0.70" stroke="#45475a" />
+
+    <rect x="604" y="120" width="228" height="388" rx="22" fill="#1e1e2e" stroke="#45475a" />
+    <text x="632" y="156" fill="#89b4fa" font-family="'SFMono-Regular', Consolas, monospace" font-size="18">terminal</text>
+    <text x="632" y="194" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="15">$ cargo test</text>
+    <text x="632" y="226" fill="#a6e3a1" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">running transport suite</text>
+    <text x="632" y="266" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="15">$ codex exec --json</text>
+    <text x="632" y="298" fill="#f9e2af" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">provider output streaming</text>
+    <text x="632" y="338" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="15">$ bash scripts/verify.sh</text>
+    <text x="632" y="370" fill="#74c7ec" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">local proof contract</text>
+    <rect x="632" y="422" width="170" height="32" rx="16" fill="#89b4fa" opacity="0.14" />
+    <text x="656" y="443" fill="#89b4fa" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">PTY-backed session</text>
+
+    <rect x="850" y="120" width="238" height="168" rx="22" fill="#1e1e2e" stroke="#45475a" />
+    <text x="878" y="156" fill="#f38ba8" font-family="'SFMono-Regular', Consolas, monospace" font-size="18">operator</text>
+    <text x="878" y="196" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">provider: Codex CLI</text>
+    <text x="878" y="226" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">mode: edit</text>
+    <text x="878" y="256" fill="#a6e3a1" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">status: ready</text>
+
+    <rect x="850" y="322" width="238" height="186" rx="22" fill="#1e1e2e" stroke="#45475a" />
+    <text x="878" y="358" fill="#a6e3a1" font-family="'SFMono-Regular', Consolas, monospace" font-size="18">workflow</text>
+    <text x="878" y="396" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">1. inspect</text>
+    <text x="878" y="424" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">2. critique</text>
+    <text x="878" y="452" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">3. apply</text>
+    <text x="878" y="480" fill="#f9e2af" font-family="'SFMono-Regular', Consolas, monospace" font-size="13">parallel stages stay read-only</text>
+
+    <path d="M816 206 C846 206, 848 206, 850 206" fill="none" stroke="#89b4fa" stroke-width="4" stroke-linecap="round" />
+    <path d="M816 410 C846 410, 848 410, 850 410" fill="none" stroke="#89b4fa" stroke-width="4" stroke-linecap="round" />
+    <circle cx="821" cy="206" r="5" fill="#89b4fa" />
+    <circle cx="821" cy="410" r="5" fill="#89b4fa" />
+  </g>
+</svg>

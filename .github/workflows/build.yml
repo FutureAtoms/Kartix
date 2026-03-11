@@ -1,0 +1,49 @@
+name: build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    name: build-${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "src-tauri -> target"
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Generate provider docs
+        if: matrix.os == 'macos-latest'
+        run: cargo run --manifest-path src-tauri/Cargo.toml --bin doc-gen -- --check
+
+      - name: Build Rust (macOS full build)
+        if: matrix.os == 'macos-latest'
+        run: cargo build --manifest-path src-tauri/Cargo.toml --release
+
+      - name: Compile check (Linux/Windows)
+        if: matrix.os != 'macos-latest'
+        run: cargo check --manifest-path src-tauri/Cargo.toml
