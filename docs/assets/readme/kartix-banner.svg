@@ -29,11 +29,10 @@
     <text x="96" y="252" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="54" font-weight="700">coding-agent</text>
     <text x="96" y="314" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="54" font-weight="700">workspace</text>
 
-    <text x="96" y="382" fill="#a6adc8" font-family="'SFMono-Regular', Consolas, monospace" font-size="19">
-      Native PTY shell and provider-run sidebars.
-    </text>
-    <text x="96" y="414" fill="#a6adc8" font-family="'SFMono-Regular', Consolas, monospace" font-size="19">
-      Workflows, recovery, and proof-aware docs.
+    <text x="96" y="382" fill="#a6adc8" font-family="'SFMono-Regular', Consolas, monospace" font-size="17">
+      <tspan x="96" dy="0">Native PTY shell.</tspan>
+      <tspan x="96" dy="30">Provider runs, workflows,</tspan>
+      <tspan x="96" dy="30">recovery, and proof docs.</tspan>
     </text>
 
     <rect x="96" y="468" width="168" height="42" rx="21" fill="url(#accent)" />
@@ -49,17 +48,17 @@
     <rect x="604" y="120" width="228" height="388" rx="22" fill="#1e1e2e" stroke="#45475a" />
     <text x="632" y="156" fill="#89b4fa" font-family="'SFMono-Regular', Consolas, monospace" font-size="18">terminal</text>
     <text x="632" y="194" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="15">$ cargo test</text>
-    <text x="632" y="226" fill="#a6e3a1" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">running transport suite</text>
+    <text x="632" y="226" fill="#a6e3a1" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">transport suite running</text>
     <text x="632" y="266" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="15">$ codex exec --json</text>
-    <text x="632" y="298" fill="#f9e2af" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">provider output streaming</text>
-    <text x="632" y="338" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="15">$ bash scripts/verify.sh</text>
-    <text x="632" y="370" fill="#74c7ec" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">local proof contract</text>
+    <text x="632" y="298" fill="#f9e2af" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">streaming provider output</text>
+    <text x="632" y="338" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="15">$ scripts/verify.sh</text>
+    <text x="632" y="370" fill="#74c7ec" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">local proof checks</text>
     <rect x="632" y="422" width="170" height="32" rx="16" fill="#89b4fa" opacity="0.14" />
     <text x="656" y="443" fill="#89b4fa" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">PTY-backed session</text>
 
     <rect x="850" y="120" width="238" height="168" rx="22" fill="#1e1e2e" stroke="#45475a" />
     <text x="878" y="156" fill="#f38ba8" font-family="'SFMono-Regular', Consolas, monospace" font-size="18">operator</text>
-    <text x="878" y="196" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">provider: Codex CLI</text>
+    <text x="878" y="196" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">provider: Codex</text>
     <text x="878" y="226" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">mode: edit</text>
     <text x="878" y="256" fill="#a6e3a1" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">status: ready</text>
 
@@ -68,7 +67,7 @@
     <text x="878" y="396" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">1. inspect</text>
     <text x="878" y="424" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">2. critique</text>
     <text x="878" y="452" fill="#cdd6f4" font-family="'SFMono-Regular', Consolas, monospace" font-size="14">3. apply</text>
-    <text x="878" y="480" fill="#f9e2af" font-family="'SFMono-Regular', Consolas, monospace" font-size="13">parallel stages stay read-only</text>
+    <text x="878" y="480" fill="#f9e2af" font-family="'SFMono-Regular', Consolas, monospace" font-size="13">parallel stages are read-only</text>
 
     <path d="M816 206 C846 206, 848 206, 850 206" fill="none" stroke="#89b4fa" stroke-width="4" stroke-linecap="round" />
     <path d="M816 410 C846 410, 848 410, 850 410" fill="none" stroke="#89b4fa" stroke-width="4" stroke-linecap="round" />
